@@ -1,0 +1,19 @@
+@model PaymentFailedViewModel
+@{
+    ViewData["Title"] = "Payment not completed";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-7 text-center py-4">
+        <h3 class="text-danger">Payment not completed</h3>
+        <p class="text-muted">@Model.Message</p>
+        <p>Your order <strong>#@Model.OrderId</strong> is still waiting for payment.</p>
+
+        <form asp-controller="Checkout" asp-action="Retry" method="post" class="d-inline">
+            <input type="hidden" name="orderId" value="@Model.OrderId" />
+            <button type="submit" class="btn btn-primary">Try again</button>
+        </form>
+        <a class="btn btn-outline-secondary" asp-controller="Checkout" asp-action="Cancel"
+           asp-route-orderId="@Model.OrderId">Cancel order</a>
+    </div>
+</div>

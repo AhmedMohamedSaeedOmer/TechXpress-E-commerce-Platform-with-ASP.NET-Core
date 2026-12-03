@@ -1,0 +1,53 @@
+@{
+    ViewData["Title"] = "Orders";
+}
+
+<h4 class="mb-3">Orders</h4>
+
+<table id="orders-table" class="table table-striped table-hover w-100">
+    <thead>
+        <tr>
+            <th>Order</th>
+            <th>Customer</th>
+            <th>Date</th>
+            <th>Total (EGP)</th>
+            <th>Status</th>
+            <th></th>
+        </tr>
+    </thead>
+</table>
+
+@section Scripts {
+    <script>
+        var badgeClass = {
+            Paid: 'bg-success', Shipped: 'bg-info text-dark', Delivered: 'bg-primary',
+            Cancelled: 'bg-secondary', Pending: 'bg-warning text-dark'
+        };
+
+        $('#orders-table').DataTable({
+            serverSide: true,
+            processing: true,
+            ajax: { url: '/Admin/Orders/GetAll', type: 'GET' },
+            order: [[0, 'desc']],
+            columns: [
+                { data: 'id', render: function (d) { return '#' + d; } },
+                { data: 'customer', orderable: true, render: $.fn.dataTable.render.text() },
+                { data: 'orderDate', render: function (d) { return new Date(d).toLocaleString(); } },
+                { data: 'total', render: $.fn.dataTable.render.number(',', '.', 2) },
+                {
+                    data: 'status',
+                    render: function (d) {
+                        return '<span class="badge ' + (badgeClass[d] || 'bg-light text-dark') + '">' +
+                               $('<div>').text(d).html() + '</span>';
+                    }
+                },
+                {
+                    data: null, orderable: false, searchable: false, className: 'text-end',
+                    render: function (d, t, row) {
+                        return '<a class="btn btn-outline-primary btn-sm" href="/Admin/Orders/Details/' + row.id + '">Details</a>';
+                    }
+                }
+            ]
+        });
+    </script>
+}

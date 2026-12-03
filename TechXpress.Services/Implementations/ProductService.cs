@@ -13,13 +13,20 @@ public class ProductService : IProductService
     public ProductService(IUnitOfWork uow) => _uow = uow;
 
     public async Task<PagedResult<Product>> GetProductsAsync(
-        string? term = null, int? categoryId = null, int page = 1, int pageSize = 9)
+        string? term = null, int? categoryId = null,
+        decimal? minPrice = null, decimal? maxPrice = null,
+        int page = 1, int pageSize = 9)
     {
         if (page < 1) page = 1;
         if (pageSize < 1) pageSize = 9;
         if (pageSize > MaxPageSize) pageSize = MaxPageSize;
 
-        var (items, total) = await _uow.Products.SearchAsync(term, categoryId, page, pageSize);
+        // The customer typed the range backwards: fix it instead of showing nothing.
+        if (minPrice.HasValue && maxPrice.HasValue && minPrice > maxPrice)
+            (minPrice, maxPrice) = (maxPrice, minPrice);
+
+        var (items, total) = await _uow.Products.SearchAsync(
+            term, categoryId, minPrice, maxPrice, page, pageSize);
 
         return new PagedResult<Product>
         {
@@ -29,6 +36,9 @@ public class ProductService : IProductService
             PageSize = pageSize
         };
     }
+
+    public Task<TableResult<Product>> GetTableAsync(TableQuery query) =>
+        _uow.Products.GetTableAsync(query.Normalize());
 
     public Task<Product?> GetByIdAsync(int id) => _uow.Products.GetWithCategoryAsync(id);
 

@@ -1,0 +1,74 @@
+@model ProductListViewModel
+@{
+    ViewData["Title"] = "Products";
+    var result = Model.Result;
+}
+
+<div class="row">
+    <aside class="col-lg-3 mb-4">
+        <form method="get" asp-controller="Products" asp-action="Index" class="card card-body">
+            <h6 class="mb-3">Filter products</h6>
+
+            <label class="form-label" for="search">Search</label>
+            <input id="search" name="search" value="@Model.Search" class="form-control mb-3" />
+
+            <label class="form-label" for="categoryId">Category</label>
+            <select id="categoryId" name="categoryId" class="form-select mb-3">
+                <option value="">All categories</option>
+                @foreach (var category in Model.Categories)
+                {
+                    <option value="@category.Id" selected="@(Model.CategoryId == category.Id)">@category.Name</option>
+                }
+            </select>
+
+            <label class="form-label">Price (EGP)</label>
+            <div class="input-group mb-3">
+                <input name="minPrice" type="number" min="0" step="any" value="@Model.MinPrice"
+                       class="form-control" placeholder="Min" aria-label="Minimum price" />
+                <input name="maxPrice" type="number" min="0" step="any" value="@Model.MaxPrice"
+                       class="form-control" placeholder="Max" aria-label="Maximum price" />
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Apply</button>
+            <a asp-controller="Products" asp-action="Index" class="btn btn-link w-100 mt-1">Reset</a>
+        </form>
+    </aside>
+
+    <section class="col-lg-9">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h4 class="mb-0">Products</h4>
+            <span class="text-muted">@result.TotalCount result(s)</span>
+        </div>
+
+        @if (result.Items.Count == 0)
+        {
+            <div class="alert alert-info">No products match your search.</div>
+        }
+        else
+        {
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-3 g-3">
+                @foreach (var product in result.Items)
+                {
+                    <partial name="_ProductCard" model="product" />
+                }
+            </div>
+        }
+
+        @if (result.TotalPages > 1)
+        {
+            <nav class="mt-4" aria-label="Product pages">
+                <ul class="pagination justify-content-center">
+                    @for (var i = 1; i <= result.TotalPages; i++)
+                    {
+                        <li class="page-item @(i == result.Page ? "active" : "")">
+                            <a class="page-link" asp-controller="Products" asp-action="Index"
+                               asp-route-page="@i" asp-route-search="@Model.Search"
+                               asp-route-categoryId="@Model.CategoryId"
+                               asp-route-minPrice="@Model.MinPrice" asp-route-maxPrice="@Model.MaxPrice">@i</a>
+                        </li>
+                    }
+                </ul>
+            </nav>
+        }
+    </section>
+</div>

@@ -1,0 +1,79 @@
+@model CartViewModel
+@{
+    ViewData["Title"] = "Your cart";
+}
+
+<h4 class="mb-3">Your cart</h4>
+
+@if (Model.Cart.Items.Count == 0)
+{
+    <div class="alert alert-info">
+        Your cart is empty.
+        <a asp-controller="Products" asp-action="Index">Continue shopping</a>
+    </div>
+}
+else
+{
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="table-responsive">
+                <table class="table align-middle" id="cart-table">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th class="text-end">Price</th>
+                            <th style="width: 120px">Quantity</th>
+                            <th class="text-end">Total</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.Cart.Items)
+                        {
+                            <tr data-product-id="@item.ProductId">
+                                <td>
+                                    <a asp-controller="Products" asp-action="Details" asp-route-id="@item.ProductId">@item.Name</a>
+                                </td>
+                                <td class="text-end">@item.UnitPrice.ToString("N2")</td>
+                                <td>
+                                    <input type="number" min="1" class="form-control form-control-sm cart-qty"
+                                           value="@item.Quantity" data-product-id="@item.ProductId" aria-label="Quantity" />
+                                </td>
+                                <td class="text-end line-total">@item.LineTotal.ToString("N2")</td>
+                                <td class="text-end">
+                                    <button type="button" class="btn btn-outline-danger btn-sm btn-remove"
+                                            data-product-id="@item.ProductId">Remove</button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <form asp-controller="Cart" asp-action="Clear" method="post">
+                <button type="submit" class="btn btn-link text-danger p-0">Clear cart</button>
+            </form>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card card-body">
+                <h6>Order summary</h6>
+                <div class="d-flex justify-content-between">
+                    <span>Subtotal</span><span id="sum-subtotal">@Model.Totals.Subtotal.ToString("N2")</span>
+                </div>
+                <div id="discount-row" class="d-flex justify-content-between text-success @(Model.Totals.Discount > 0 ? "" : "d-none")">
+                    <span>Discount</span><span>- <span id="sum-discount">@Model.Totals.Discount.ToString("N2")</span></span>
+                </div>
+                <hr />
+                <div class="d-flex justify-content-between fw-bold">
+                    <span>Total (EGP)</span><span id="sum-total">@Model.Totals.Total.ToString("N2")</span>
+                </div>
+                <p class="small text-muted mt-2 mb-3">
+                    Get @((DiscountPolicy.Rate * 100).ToString("0"))% off when your subtotal reaches
+                    @DiscountPolicy.ThresholdAmount.ToString("N0") EGP.
+                </p>
+                <a href="/Checkout" class="btn btn-primary">Proceed to checkout</a>
+            </div>
+        </div>
+    </div>
+}

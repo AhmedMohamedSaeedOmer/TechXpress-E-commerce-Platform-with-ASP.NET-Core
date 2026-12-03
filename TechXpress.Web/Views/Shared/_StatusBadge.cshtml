@@ -1,0 +1,12 @@
+@model string
+@{
+    var css = Model switch
+    {
+        "Paid" => "bg-success",
+        "Shipped" => "bg-info text-dark",
+        "Delivered" => "bg-primary",
+        "Cancelled" => "bg-secondary",
+        _ => "bg-warning text-dark"
+    };
+}
+<span class="badge @css">@Model</span>

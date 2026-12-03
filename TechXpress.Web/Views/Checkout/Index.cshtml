@@ -1,0 +1,56 @@
+@model CheckoutViewModel
+@{
+    ViewData["Title"] = "Checkout";
+}
+
+<h4 class="mb-3">Checkout</h4>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <form asp-controller="Checkout" asp-action="PlaceOrder" method="post" class="card card-body">
+            <h6>Shipping details</h6>
+            <div class="mb-3">
+                <label for="ShippingAddress" class="form-label">Shipping address</label>
+                <textarea id="ShippingAddress" name="ShippingAddress" rows="4" maxlength="500"
+                          class="form-control" placeholder="Street, building, city, governorate...">@Model.ShippingAddress</textarea>
+                <span asp-validation-for="ShippingAddress" class="text-danger"></span>
+            </div>
+            <p class="small text-muted">
+                After you place the order you will be taken to Stripe's secure page to pay.
+                Your card details never reach our site.
+            </p>
+            <button type="submit" class="btn btn-primary">Place order and pay</button>
+            <a asp-controller="Cart" asp-action="Index" class="btn btn-link">Back to cart</a>
+        </form>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="card card-body">
+            <h6>Order summary</h6>
+            <table class="table table-sm align-middle mb-3">
+                <tbody>
+                    @foreach (var item in Model.Cart.Items)
+                    {
+                        <tr>
+                            <td>@item.Name <span class="text-muted">x @item.Quantity</span></td>
+                            <td class="text-end">@item.LineTotal.ToString("N2")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            <div class="d-flex justify-content-between">
+                <span>Subtotal</span><span>@Model.Totals.Subtotal.ToString("N2")</span>
+            </div>
+            @if (Model.Totals.Discount > 0)
+            {
+                <div class="d-flex justify-content-between text-success">
+                    <span>Discount</span><span>- @Model.Totals.Discount.ToString("N2")</span>
+                </div>
+            }
+            <hr />
+            <div class="d-flex justify-content-between fw-bold">
+                <span>Total (EGP)</span><span>@Model.Totals.Total.ToString("N2")</span>
+            </div>
+        </div>
+    </div>
+</div>

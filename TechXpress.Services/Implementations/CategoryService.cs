@@ -14,6 +14,9 @@ public class CategoryService : ICategoryService
     public async Task<IEnumerable<Category>> GetAllAsync() =>
         (await _uow.Categories.GetAllAsync()).OrderBy(c => c.Name).ToList();
 
+    public Task<TableResult<CategoryRow>> GetTableAsync(TableQuery query) =>
+        _uow.Categories.GetTableAsync(query.Normalize());
+
     public Task<Category?> GetByIdAsync(int id) => _uow.Categories.GetByIdAsync(id);
 
     public async Task<ServiceResult<Category>> CreateAsync(Category category)

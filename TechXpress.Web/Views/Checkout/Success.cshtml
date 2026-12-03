@@ -1,0 +1,39 @@
+@model Order
+@{
+    ViewData["Title"] = "Payment successful";
+}
+
+<div class="text-center py-4">
+    <h3 class="text-success">Thank you! Your payment was successful.</h3>
+    <p class="text-muted mb-0">Order number <strong>#@Model.Id</strong></p>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="card card-body">
+            <table class="table table-sm align-middle">
+                <tbody>
+                    @foreach (var line in Model.OrderDetails)
+                    {
+                        <tr>
+                            <td>@line.Product.Name <span class="text-muted">x @line.Quantity</span></td>
+                            <td class="text-end">@((line.UnitPrice * line.Quantity).ToString("N2"))</td>
+                        </tr>
+                    }
+                </tbody>
+                <tfoot>
+                    <tr class="fw-bold">
+                        <td>Total paid (EGP)</td>
+                        <td class="text-end">@Model.TotalAmount.ToString("N2")</td>
+                    </tr>
+                </tfoot>
+            </table>
+            <p class="mb-1"><strong>Status:</strong> <partial name="_StatusBadge" model="Model.Status" /></p>
+            <p class="mb-0"><strong>Shipping to:</strong> @Model.ShippingAddress</p>
+        </div>
+        <div class="text-center mt-3">
+            <a class="btn btn-primary" asp-controller="Profile" asp-action="OrderDetails" asp-route-id="@Model.Id">View order</a>
+            <a class="btn btn-outline-secondary" asp-controller="Products" asp-action="Index">Continue shopping</a>
+        </div>
+    </div>
+</div>

@@ -70,7 +70,7 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
             {
                 t.HasCheckConstraint("CK_Orders_TotalAmount", "[TotalAmount] >= 0");
                 t.HasCheckConstraint("CK_Orders_Status",
-                    "[Status] IN ('Pending','Paid','Shipped','Cancelled')");
+                    "[Status] IN ('Pending','Paid','Shipped','Delivered','Cancelled')");
             });
         });
 
