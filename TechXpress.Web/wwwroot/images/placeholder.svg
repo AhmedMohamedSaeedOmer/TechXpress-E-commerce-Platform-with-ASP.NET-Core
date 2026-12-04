@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
-  <rect width="400" height="300" fill="#e9ecef"/>
-  <rect x="140" y="95" width="120" height="85" rx="8" fill="none" stroke="#adb5bd" stroke-width="6"/>
-  <rect x="165" y="190" width="70" height="8" rx="4" fill="#adb5bd"/>
-  <text x="200" y="245" font-family="Arial, sans-serif" font-size="18" fill="#868e96" text-anchor="middle">No image</text>
+  <rect width="400" height="300" fill="#f0f7f6"/>
+  <rect x="135" y="85" width="130" height="90" rx="10" fill="none" stroke="#9fc3c4" stroke-width="6"/>
+  <rect x="160" y="190" width="80" height="9" rx="4.5" fill="#9fc3c4"/>
+  <text x="200" y="245" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#7a9a9c" text-anchor="middle">No image</text>
 </svg>

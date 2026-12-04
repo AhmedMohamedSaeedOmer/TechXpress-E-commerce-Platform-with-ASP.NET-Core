@@ -1,47 +1,52 @@
 @model IEnumerable<Order>
 @{
     ViewData["Title"] = "My orders";
+    ViewData["Tab"] = "orders";
 }
 
-<h4 class="mb-3">My orders</h4>
+<partial name="_AccountNav" />
 
 @if (!Model.Any())
 {
-    <div class="alert alert-info">
-        You have not placed any orders yet.
-        <a asp-controller="Products" asp-action="Index">Start shopping</a>
+    <div class="tx-card tx-empty">
+        <i class="bi bi-receipt"></i>
+        <h2 class="h5 mt-3">No orders yet</h2>
+        <p class="text-muted">When you place an order it will appear here.</p>
+        <a class="btn btn-primary" asp-controller="Products" asp-action="Index">Start shopping</a>
     </div>
 }
 else
 {
-    <div class="table-responsive">
-        <table class="table align-middle">
-            <thead>
-                <tr>
-                    <th>Order</th>
-                    <th>Date</th>
-                    <th>Items</th>
-                    <th class="text-end">Total (EGP)</th>
-                    <th>Status</th>
-                    <th></th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var order in Model)
-                {
+    <div class="tx-card">
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead>
                     <tr>
-                        <td>#@order.Id</td>
-                        <td>@order.OrderDate.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</td>
-                        <td>@order.OrderDetails.Sum(d => d.Quantity)</td>
-                        <td class="text-end">@order.TotalAmount.ToString("N2")</td>
-                        <td><partial name="_StatusBadge" model="order.Status" /></td>
-                        <td class="text-end">
-                            <a class="btn btn-outline-primary btn-sm" asp-controller="Profile"
-                               asp-action="OrderDetails" asp-route-id="@order.Id">Details</a>
-                        </td>
+                        <th class="ps-3">Order</th>
+                        <th>Date</th>
+                        <th>Items</th>
+                        <th class="text-end">Total (EGP)</th>
+                        <th>Status</th>
+                        <th></th>
                     </tr>
-                }
-            </tbody>
-        </table>
+                </thead>
+                <tbody>
+                    @foreach (var order in Model)
+                    {
+                        <tr>
+                            <td class="ps-3 fw-semibold">#@order.Id</td>
+                            <td>@order.OrderDate.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</td>
+                            <td>@order.OrderDetails.Sum(d => d.Quantity)</td>
+                            <td class="text-end">@order.TotalAmount.ToString("N2")</td>
+                            <td><partial name="_StatusBadge" model="order.Status" /></td>
+                            <td class="text-end pe-3">
+                                <a class="btn btn-outline-primary btn-sm" asp-controller="Profile"
+                                   asp-action="OrderDetails" asp-route-id="@order.Id">Details</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
     </div>
 }

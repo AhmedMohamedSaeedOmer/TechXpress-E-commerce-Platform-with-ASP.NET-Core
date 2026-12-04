@@ -1,8 +1,134 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@model HomeViewModel
+@{
+    ViewData["Title"] = "Home";
+    var signedIn = User.Identity?.IsAuthenticated == true;
+
+    string IconFor(string name)
+    {
+        var n = name.ToLowerInvariant();
+        if (n.Contains("laptop") || n.Contains("computer")) return "bi-laptop";
+        if (n.Contains("phone") || n.Contains("mobile")) return "bi-phone";
+        if (n.Contains("camera")) return "bi-camera";
+        if (n.Contains("watch")) return "bi-smartwatch";
+        if (n.Contains("head") || n.Contains("audio") || n.Contains("speaker")) return "bi-headphones";
+        if (n.Contains("tv") || n.Contains("screen") || n.Contains("monitor")) return "bi-display";
+        if (n.Contains("game") || n.Contains("console")) return "bi-controller";
+        return "bi-box-seam";
+    }
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<section class="tx-hero">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+            <span class="tx-eyebrow">Electronics store</span>
+            <h1>Find the right tech, without the noise.</h1>
+            <p class="lead">
+                Laptops, phones and cameras at fair prices. Pay securely online and get
+                @((DiscountPolicy.Rate * 100).ToString("0"))% off orders over @DiscountPolicy.ThresholdAmount.ToString("N0") EGP.
+            </p>
+            <div class="d-flex gap-2 flex-wrap">
+                <a class="btn btn-primary btn-lg" asp-controller="Products" asp-action="Index">Shop all products</a>
+                @if (!signedIn)
+                {
+                    <a class="btn btn-outline-primary btn-lg" asp-controller="Account" asp-action="Register">Create an account</a>
+                }
+                else
+                {
+                    <a class="btn btn-outline-primary btn-lg" asp-controller="Profile" asp-action="Orders">My orders</a>
+                }
+            </div>
+        </div>
+        <div class="col-lg-5 d-none d-lg-block">
+            <div class="tx-hero-art" aria-hidden="true">
+                <div class="tx-hero-tile t1"><i class="bi bi-laptop"></i></div>
+                <div class="tx-hero-tile t2"><i class="bi bi-camera"></i></div>
+                <div class="tx-hero-tile t3"><i class="bi bi-phone"></i></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@if (Model.Categories.Count > 0)
+{
+    <section class="tx-section">
+        <div class="tx-section-head">
+            <h2>Shop by category</h2>
+            <a asp-controller="Products" asp-action="Index">View all</a>
+        </div>
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3">
+            @foreach (var category in Model.Categories)
+            {
+                <div class="col">
+                    <a class="tx-category" asp-controller="Products" asp-action="Index" asp-route-categoryId="@category.Id">
+                        <span class="tx-category-icon"><i class="bi @IconFor(category.Name)"></i></span>
+                        <span>
+                            <span class="tx-category-name d-block">@category.Name</span>
+                            @if (!string.IsNullOrWhiteSpace(category.Description))
+                            {
+                                <small class="text-muted">@category.Description</small>
+                            }
+                        </span>
+                    </a>
+                </div>
+            }
+        </div>
+    </section>
+}
+
+<section class="tx-section">
+    <div class="tx-section-head">
+        <h2>New arrivals</h2>
+        <a asp-controller="Products" asp-action="Index">See more</a>
+    </div>
+
+    @if (Model.NewArrivals.Count == 0)
+    {
+        <div class="alert alert-info">No products yet. Please check back soon.</div>
+    }
+    else
+    {
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
+            @foreach (var product in Model.NewArrivals)
+            {
+                <partial name="~/Views/Products/_ProductCard.cshtml" model="product" />
+            }
+        </div>
+    }
+</section>
+
+<section class="tx-section">
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="tx-benefit">
+                <i class="bi bi-shield-check"></i>
+                <div><h3>Secure payment</h3><p>Cards are handled by Stripe. We never see your card details.</p></div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="tx-benefit">
+                <i class="bi bi-percent"></i>
+                <div>
+                    <h3>Savings on bigger orders</h3>
+                    <p>@((DiscountPolicy.Rate * 100).ToString("0"))% off when your order reaches @DiscountPolicy.ThresholdAmount.ToString("N0") EGP.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="tx-benefit">
+                <i class="bi bi-receipt"></i>
+                <div><h3>Follow your orders</h3><p>See the status of every order in your account.</p></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@if (!signedIn)
+{
+    <section class="tx-section">
+        <div class="tx-cta">
+            <h2>Ready to start shopping?</h2>
+            <p class="mb-4">Create a free account to check out faster and follow your orders.</p>
+            <a class="btn btn-light btn-lg" asp-controller="Account" asp-action="Register">Create an account</a>
+        </div>
+    </section>
+}

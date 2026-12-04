@@ -4,13 +4,20 @@
     var result = Model.Result;
 }
 
-<div class="row">
-    <aside class="col-lg-3 mb-4">
-        <form method="get" asp-controller="Products" asp-action="Index" class="card card-body">
-            <h6 class="mb-3">Filter products</h6>
+<div class="tx-page-head">
+    <div>
+        <h1>Products</h1>
+        <span class="text-muted">@result.TotalCount product(s) found</span>
+    </div>
+</div>
+
+<div class="row g-4">
+    <aside class="col-lg-3">
+        <form method="get" asp-controller="Products" asp-action="Index" class="tx-card tx-filter">
+            <h2><i class="bi bi-sliders2 me-2"></i>Filter</h2>
 
             <label class="form-label" for="search">Search</label>
-            <input id="search" name="search" value="@Model.Search" class="form-control mb-3" />
+            <input id="search" name="search" value="@Model.Search" class="form-control mb-3" placeholder="Name or keyword" />
 
             <label class="form-label" for="categoryId">Category</label>
             <select id="categoryId" name="categoryId" class="form-select mb-3">
@@ -29,20 +36,20 @@
                        class="form-control" placeholder="Max" aria-label="Maximum price" />
             </div>
 
-            <button type="submit" class="btn btn-primary w-100">Apply</button>
+            <button type="submit" class="btn btn-primary w-100">Apply filters</button>
             <a asp-controller="Products" asp-action="Index" class="btn btn-link w-100 mt-1">Reset</a>
         </form>
     </aside>
 
     <section class="col-lg-9">
-        <div class="d-flex justify-content-between align-items-center mb-3">
-            <h4 class="mb-0">Products</h4>
-            <span class="text-muted">@result.TotalCount result(s)</span>
-        </div>
-
         @if (result.Items.Count == 0)
         {
-            <div class="alert alert-info">No products match your search.</div>
+            <div class="tx-card tx-empty">
+                <i class="bi bi-search"></i>
+                <h2 class="h5 mt-3">No products match your search</h2>
+                <p class="text-muted">Try another word or clear the filters.</p>
+                <a class="btn btn-primary" asp-controller="Products" asp-action="Index">Show all products</a>
+            </div>
         }
         else
         {

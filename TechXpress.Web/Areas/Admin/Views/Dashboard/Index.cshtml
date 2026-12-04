@@ -1,0 +1,136 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+    var statuses = new[] { OrderStatus.Pending, OrderStatus.Paid, OrderStatus.Shipped, OrderStatus.Delivered, OrderStatus.Cancelled };
+    var barClass = new Dictionary<string, string>
+    {
+        [OrderStatus.Pending] = "bg-warning",
+        [OrderStatus.Paid] = "bg-success",
+        [OrderStatus.Shipped] = "bg-info",
+        [OrderStatus.Delivered] = "bg-primary",
+        [OrderStatus.Cancelled] = "bg-secondary"
+    };
+}
+
+<div class="admin-page-head">
+    <div>
+        <h1>Dashboard</h1>
+        <p class="text-muted mb-0">A quick look at your store.</p>
+    </div>
+    <a class="btn btn-primary" asp-controller="Products" asp-action="Create"><i class="bi bi-plus-lg me-1"></i>Add product</a>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-xl-3">
+        <div class="stat-card">
+            <div class="stat-icon"><i class="bi bi-receipt"></i></div>
+            <div><div class="stat-label">Orders</div><div class="stat-value">@Model.TotalOrders</div></div>
+        </div>
+    </div>
+    <div class="col-6 col-xl-3">
+        <div class="stat-card">
+            <div class="stat-icon sand"><i class="bi bi-hourglass-split"></i></div>
+            <div><div class="stat-label">Waiting for payment</div><div class="stat-value">@Model.PendingOrders</div></div>
+        </div>
+    </div>
+    <div class="col-6 col-xl-3">
+        <div class="stat-card">
+            <div class="stat-icon sage"><i class="bi bi-cash-coin"></i></div>
+            <div><div class="stat-label">Revenue (EGP)</div><div class="stat-value">@Model.Revenue.ToString("N0")</div></div>
+        </div>
+    </div>
+    <div class="col-6 col-xl-3">
+        <div class="stat-card">
+            <div class="stat-icon accent"><i class="bi bi-box-seam"></i></div>
+            <div>
+                <div class="stat-label">Products in @Model.CategoryCount categories</div>
+                <div class="stat-value">@Model.ProductCount</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-xl-8">
+        <div class="panel">
+            <div class="panel-head">
+                <h2>Recent orders</h2>
+                <a asp-controller="Orders" asp-action="Index">View all</a>
+            </div>
+            @if (Model.RecentOrders.Count == 0)
+            {
+                <div class="panel-body text-muted">No orders yet.</div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead>
+                            <tr><th>Order</th><th>Customer</th><th class="text-end">Total</th><th>Status</th><th></th></tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var order in Model.RecentOrders)
+                            {
+                                <tr>
+                                    <td class="fw-semibold">#@order.Id</td>
+                                    <td>@order.User.FullName</td>
+                                    <td class="text-end">@order.TotalAmount.ToString("N2")</td>
+                                    <td><partial name="_StatusBadge" model="order.Status" /></td>
+                                    <td class="text-end">
+                                        <a class="btn btn-outline-primary btn-sm" asp-controller="Orders" asp-action="Details" asp-route-id="@order.Id">Open</a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="col-xl-4">
+        <div class="panel mb-3">
+            <div class="panel-head"><h2>Orders by status</h2></div>
+            <div class="panel-body">
+                @foreach (var status in statuses)
+                {
+                    var count = Model.StatusCounts.TryGetValue(status, out var c) ? c : 0;
+                    var percent = Model.TotalOrders > 0 ? count * 100 / Model.TotalOrders : 0;
+                    <div class="status-row">
+                        <div class="d-flex justify-content-between small mb-1">
+                            <span class="fw-semibold">@status</span><span class="text-muted">@count</span>
+                        </div>
+                        <div class="progress" role="progressbar" aria-label="@status" aria-valuenow="@percent" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-bar @barClass[status]" style="width: @(percent)%"></div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-head">
+                <h2>Lowest stock</h2>
+                <a asp-controller="Products" asp-action="Index">Products</a>
+            </div>
+            @if (Model.LowStock.Count == 0)
+            {
+                <div class="panel-body text-muted">No products yet.</div>
+            }
+            else
+            {
+                <ul class="list-group list-group-flush">
+                    @foreach (var product in Model.LowStock)
+                    {
+                        <li class="list-group-item d-flex justify-content-between align-items-center px-3">
+                            <a asp-controller="Products" asp-action="Edit" asp-route-id="@product.Id" class="text-body text-truncate me-2">@product.Name</a>
+                            <span class="badge @(product.StockQuantity <= 0 ? "bg-secondary" : product.StockQuantity <= 5 ? "bg-warning text-dark" : "bg-success")">
+                                @(product.StockQuantity <= 0 ? "Out" : product.StockQuantity.ToString())
+                            </span>
+                        </li>
+                    }
+                </ul>
+            }
+        </div>
+    </div>
+</div>

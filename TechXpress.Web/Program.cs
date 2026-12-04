@@ -75,10 +75,10 @@ app.UseSession();
 app.UseAuthentication();
 app.UseAuthorization();
 
-// /Admin/... pages live in the Admin area (/Admin alone opens the products page)
+// /Admin/... pages live in the Admin area (/Admin alone opens the dashboard)
 app.MapControllerRoute(
     name: "areas",
-    pattern: "{area:exists}/{controller=Products}/{action=Index}/{id?}");
+    pattern: "{area:exists}/{controller=Dashboard}/{action=Index}/{id?}");
 
 app.MapControllerRoute(
     name: "default",

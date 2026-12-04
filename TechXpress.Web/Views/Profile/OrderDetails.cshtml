@@ -1,58 +1,65 @@
 @model Order
 @{
     ViewData["Title"] = $"Order #{Model.Id}";
+    ViewData["Tab"] = "orders";
 }
 
-<nav aria-label="breadcrumb">
-    <ol class="breadcrumb">
-        <li class="breadcrumb-item"><a asp-controller="Profile" asp-action="Orders">My orders</a></li>
-        <li class="breadcrumb-item active" aria-current="page">Order #@Model.Id</li>
-    </ol>
-</nav>
+<partial name="_AccountNav" />
+
+<div class="d-flex align-items-center gap-2 mb-3">
+    <a class="btn btn-outline-secondary btn-sm" asp-controller="Profile" asp-action="Orders"><i class="bi bi-arrow-left"></i></a>
+    <h1 class="h4 mb-0">Order #@Model.Id</h1>
+    <partial name="_StatusBadge" model="Model.Status" />
+</div>
 
 <div class="row g-4">
     <div class="col-lg-8">
-        <div class="card card-body">
-            <table class="table align-middle mb-0">
-                <thead>
-                    <tr>
-                        <th>Product</th>
-                        <th class="text-end">Price</th>
-                        <th class="text-end">Qty</th>
-                        <th class="text-end">Total</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach (var line in Model.OrderDetails)
-                    {
+        <div class="tx-card">
+            <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                    <thead>
                         <tr>
-                            <td>@line.Product.Name</td>
-                            <td class="text-end">@line.UnitPrice.ToString("N2")</td>
-                            <td class="text-end">@line.Quantity</td>
-                            <td class="text-end">@((line.UnitPrice * line.Quantity).ToString("N2"))</td>
+                            <th class="ps-3">Product</th>
+                            <th class="text-end">Price</th>
+                            <th class="text-end">Qty</th>
+                            <th class="text-end pe-3">Total</th>
                         </tr>
-                    }
-                </tbody>
-                <tfoot>
-                    <tr class="fw-bold">
-                        <td colspan="3" class="text-end">Total (EGP)</td>
-                        <td class="text-end">@Model.TotalAmount.ToString("N2")</td>
-                    </tr>
-                </tfoot>
-            </table>
+                    </thead>
+                    <tbody>
+                        @foreach (var line in Model.OrderDetails)
+                        {
+                            <tr>
+                                <td class="ps-3">@line.Product.Name</td>
+                                <td class="text-end">@line.UnitPrice.ToString("N2")</td>
+                                <td class="text-end">@line.Quantity</td>
+                                <td class="text-end pe-3">@((line.UnitPrice * line.Quantity).ToString("N2"))</td>
+                            </tr>
+                        }
+                    </tbody>
+                    <tfoot>
+                        <tr class="fw-bold">
+                            <td colspan="3" class="text-end">Total (EGP)</td>
+                            <td class="text-end pe-3">@Model.TotalAmount.ToString("N2")</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
         </div>
     </div>
 
     <div class="col-lg-4">
-        <div class="card card-body">
-            <p class="mb-1"><strong>Status:</strong> <partial name="_StatusBadge" model="Model.Status" /></p>
-            <p class="mb-1"><strong>Placed:</strong> @Model.OrderDate.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</p>
-            <p class="mb-3"><strong>Shipping to:</strong> @Model.ShippingAddress</p>
+        <div class="tx-card p-4">
+            <p class="mb-1 text-muted small">Placed</p>
+            <p class="mb-3">@Model.OrderDate.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</p>
+
+            <p class="mb-1 text-muted small">Shipping to</p>
+            <p class="mb-3">@Model.ShippingAddress</p>
 
             @if (Model.Payments.Any())
             {
-                <p class="mb-3 small text-muted">
-                    Paid @Model.Payments.First().Amount.ToString("N2") EGP on
+                <p class="mb-1 text-muted small">Payment</p>
+                <p class="mb-3">
+                    @Model.Payments.First().Amount.ToString("N2") EGP paid on
                     @Model.Payments.First().CreatedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm")
                 </p>
             }

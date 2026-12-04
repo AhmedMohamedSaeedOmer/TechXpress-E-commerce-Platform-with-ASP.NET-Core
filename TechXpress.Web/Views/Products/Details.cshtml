@@ -13,31 +13,52 @@
     </ol>
 </nav>
 
-<div class="row g-4">
-    <div class="col-md-5">
-        <img src="@(string.IsNullOrWhiteSpace(Model.ImageUrl) ? "/images/placeholder.svg" : Model.ImageUrl)"
-             class="img-fluid rounded border" alt="@Model.Name" />
-    </div>
-    <div class="col-md-7">
-        <h2>@Model.Name</h2>
-        <p class="text-muted">@Model.Category?.Name</p>
-        <h3 class="my-3">@Model.Price.ToString("N2") EGP</h3>
+<div class="tx-card p-3 p-md-4">
+    <div class="row g-4">
+        <div class="col-md-5">
+            <div class="tx-detail-media">
+                <img src="@(string.IsNullOrWhiteSpace(Model.ImageUrl) ? "/images/placeholder.svg" : Model.ImageUrl)" alt="@Model.Name" />
+            </div>
+        </div>
+        <div class="col-md-7">
+            <span class="product-category">@Model.Category?.Name</span>
+            <h1 class="h2 mt-1">@Model.Name</h1>
 
-        @if (Model.StockQuantity > 0)
-        {
-            <p class="text-success">In stock (@Model.StockQuantity available)</p>
-            <button type="button" class="btn btn-primary btn-add-to-cart" data-product-id="@Model.Id">Add to cart</button>
-        }
-        else
-        {
-            <p class="text-danger">Out of stock</p>
-            <button type="button" class="btn btn-secondary" disabled>Out of stock</button>
-        }
+            <div class="tx-detail-price my-3">@Model.Price.ToString("N2") <small class="fs-6 text-muted fw-semibold">EGP</small></div>
 
-        @if (!string.IsNullOrWhiteSpace(Model.Description))
-        {
-            <hr />
-            <p style="white-space: pre-line">@Model.Description</p>
-        }
+            @if (Model.StockQuantity <= 0)
+            {
+                <span class="tx-chip tx-chip-out"><i class="bi bi-x-circle"></i> Out of stock</span>
+            }
+            else if (Model.StockQuantity <= 5)
+            {
+                <span class="tx-chip tx-chip-low"><i class="bi bi-exclamation-circle"></i> Only @Model.StockQuantity left</span>
+            }
+            else
+            {
+                <span class="tx-chip tx-chip-ok"><i class="bi bi-check-circle"></i> In stock</span>
+            }
+
+            <div class="mt-4">
+                @if (Model.StockQuantity > 0)
+                {
+                    <button type="button" class="btn btn-primary btn-lg btn-add-to-cart" data-product-id="@Model.Id">
+                        <i class="bi bi-bag-plus me-2"></i>Add to cart
+                    </button>
+                }
+                else
+                {
+                    <button type="button" class="btn btn-secondary btn-lg" disabled>Out of stock</button>
+                }
+                <a class="btn btn-link" asp-controller="Products" asp-action="Index">Keep shopping</a>
+            </div>
+
+            @if (!string.IsNullOrWhiteSpace(Model.Description))
+            {
+                <hr class="my-4" />
+                <h2 class="h6">About this product</h2>
+                <p class="text-muted" style="white-space: pre-line">@Model.Description</p>
+            }
+        </div>
     </div>
 </div>
