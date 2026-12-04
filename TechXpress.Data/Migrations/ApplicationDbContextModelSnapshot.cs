@@ -17,7 +17,7 @@ namespace TechXpress.Data.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.15")
+                .HasAnnotation("ProductVersion", "8.0.34")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -293,7 +293,7 @@ namespace TechXpress.Data.Migrations
 
                     b.ToTable("Orders", t =>
                         {
-                            t.HasCheckConstraint("CK_Orders_Status", "[Status] IN ('Pending','Paid','Shipped','Cancelled')");
+                            t.HasCheckConstraint("CK_Orders_Status", "[Status] IN ('Pending','Paid','Shipped','Delivered','Cancelled')");
 
                             t.HasCheckConstraint("CK_Orders_TotalAmount", "[TotalAmount] >= 0");
                         });

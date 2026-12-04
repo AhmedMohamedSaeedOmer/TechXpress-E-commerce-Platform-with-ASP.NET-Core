@@ -8,7 +8,7 @@ public class DesignTimeDbContextFactory : IDesignTimeDbContextFactory<Applicatio
     public ApplicationDbContext CreateDbContext(string[] args)
     {
         var options = new DbContextOptionsBuilder<ApplicationDbContext>()
-.UseSqlServer(@"Server=localhost\SQLEXPRESS;Database=TechXpress;Trusted_Connection=True;TrustServerCertificate=True").Options;
+.UseSqlServer(@"Server=localhost\SQL2025;Database=TechXpressDb;Trusted_Connection=True;TrustServerCertificate=True").Options;
 
         return new ApplicationDbContext(options);
     }

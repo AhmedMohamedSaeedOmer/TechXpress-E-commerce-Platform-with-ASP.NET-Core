@@ -31,7 +31,7 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
         builder.Entity<Product>(e =>
         {
             e.Property(x => x.Name).IsRequired().HasMaxLength(200);
-            e.Property(x => x.Description).HasColumnType("nvarchar(max)");
+     
             e.Property(x => x.Price).HasColumnType("decimal(18,2)");
             e.Property(x => x.StockQuantity).HasDefaultValue(0);
             e.Property(x => x.ImageUrl).HasMaxLength(500);

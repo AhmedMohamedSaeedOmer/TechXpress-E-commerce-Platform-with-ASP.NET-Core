@@ -9,6 +9,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TechXpress.Services", "Tech
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TechXpress.Web", "TechXpress.Web\TechXpress.Web.csproj", "{186AB6C7-A9C3-4415-9B25-350E96C5E5EF}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TechXpress.Tests", "TechXpress.Tests\TechXpress.Tests.csproj", "{187635C7-7223-4A90-B0BB-BFA23073DC67}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -55,6 +57,18 @@ Global
 		{186AB6C7-A9C3-4415-9B25-350E96C5E5EF}.Release|x64.Build.0 = Release|Any CPU
 		{186AB6C7-A9C3-4415-9B25-350E96C5E5EF}.Release|x86.ActiveCfg = Release|Any CPU
 		{186AB6C7-A9C3-4415-9B25-350E96C5E5EF}.Release|x86.Build.0 = Release|Any CPU
+		{187635C7-7223-4A90-B0BB-BFA23073DC67}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{187635C7-7223-4A90-B0BB-BFA23073DC67}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{187635C7-7223-4A90-B0BB-BFA23073DC67}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{187635C7-7223-4A90-B0BB-BFA23073DC67}.Debug|x64.Build.0 = Debug|Any CPU
+		{187635C7-7223-4A90-B0BB-BFA23073DC67}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{187635C7-7223-4A90-B0BB-BFA23073DC67}.Debug|x86.Build.0 = Debug|Any CPU
+		{187635C7-7223-4A90-B0BB-BFA23073DC67}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{187635C7-7223-4A90-B0BB-BFA23073DC67}.Release|Any CPU.Build.0 = Release|Any CPU
+		{187635C7-7223-4A90-B0BB-BFA23073DC67}.Release|x64.ActiveCfg = Release|Any CPU
+		{187635C7-7223-4A90-B0BB-BFA23073DC67}.Release|x64.Build.0 = Release|Any CPU
+		{187635C7-7223-4A90-B0BB-BFA23073DC67}.Release|x86.ActiveCfg = Release|Any CPU
+		{187635C7-7223-4A90-B0BB-BFA23073DC67}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
