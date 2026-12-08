@@ -123,8 +123,8 @@ stateDiagram-v2
 ### 1️⃣ Clone the repository
 
 ```
-git clone <repository-url>
-cd TechXpress
+git clone https://github.com/AhmedMohamedSaeedOmer/TechXpress-E-commerce-Platform-with-ASP.NET-Core.git
+cd TechXpress-E-commerce-Platform-with-ASP.NET-Core
 ```
 
 ### 2️⃣ Set the connection string
