@@ -1,6 +1,12 @@
 @{
     var controller = ViewContext.RouteData.Values["controller"]?.ToString();
     string Active(string name) => string.Equals(controller, name, StringComparison.OrdinalIgnoreCase) ? "active" : "";
+    var adminName = User.Identity?.Name ?? "";
+    var initial = adminName.Length > 0 ? adminName[..1].ToUpperInvariant() : "?";
+    // Where "Back" goes when there is no previous page: the store from the dashboard, the dashboard from everywhere else
+    var backFallback = string.Equals(controller, "Dashboard", StringComparison.OrdinalIgnoreCase)
+        ? Url.Action("Index", "Home", new { area = "" })
+        : Url.Action("Index", "Dashboard", new { area = "Admin" });
 }
 <!DOCTYPE html>
 <html lang="en">
@@ -15,7 +21,7 @@
     <link rel="stylesheet" href="~/css/techxpress.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
 </head>
-<body>
+<body class="admin">
     <div class="admin-shell">
         <aside class="offcanvas-lg offcanvas-start admin-sidebar" tabindex="-1" id="adminSidebar" aria-labelledby="adminSidebarLabel">
             <div class="offcanvas-header d-lg-none">
@@ -50,7 +56,18 @@
                         data-bs-toggle="offcanvas" data-bs-target="#adminSidebar" aria-controls="adminSidebar" aria-label="Open menu">
                     <i class="bi bi-list"></i>
                 </button>
+                <button type="button" id="admin-back" class="admin-back" data-fallback="@backFallback" aria-label="Go back">
+                    <i class="bi bi-arrow-left"></i><span class="d-none d-sm-inline ms-1">Back</span>
+                </button>
                 <span class="title">@ViewData["Title"]</span>
+                <span class="admin-pill">Admin panel</span>
+                <div class="ms-auto d-flex align-items-center gap-2">
+                    <div class="text-end d-none d-sm-block lh-sm">
+                        <div class="small fw-semibold">@adminName</div>
+                        <div class="small text-muted">Administrator</div>
+                    </div>
+                    <span class="tx-avatar">@initial</span>
+                </div>
             </div>
 
             <main class="admin-content">

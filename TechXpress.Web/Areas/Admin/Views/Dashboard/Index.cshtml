@@ -17,7 +17,10 @@
         <h1>Dashboard</h1>
         <p class="text-muted mb-0">A quick look at your store.</p>
     </div>
-    <a class="btn btn-primary" asp-controller="Products" asp-action="Create"><i class="bi bi-plus-lg me-1"></i>Add product</a>
+    <div class="d-flex gap-2 flex-wrap">
+        <a class="btn btn-outline-primary" asp-controller="Categories" asp-action="Index" asp-route-add="true"><i class="bi bi-tags me-1"></i>Add category</a>
+        <a class="btn btn-primary" asp-controller="Products" asp-action="Create"><i class="bi bi-plus-lg me-1"></i>Add product</a>
+    </div>
 </div>
 
 <div class="row g-3 mb-4">

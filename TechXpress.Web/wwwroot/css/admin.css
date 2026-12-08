@@ -87,3 +87,122 @@ table.dataTable.table-striped > tbody > tr:nth-of-type(odd) > * { box-shadow: no
 table.dataTable.table-hover > tbody > tr:hover > * { box-shadow: inset 0 0 0 9999px var(--tx-primary-softer); }
 div.dataTables_wrapper div.dataTables_info { color: var(--tx-muted); font-size: .88rem; }
 div.dataTables_wrapper div.dataTables_processing { border-radius: var(--tx-radius-sm); box-shadow: var(--tx-shadow-hover); border: 1px solid var(--tx-border); }
+
+
+/* =========================================================
+   Admin theme: dark navy, clearly different from the teal store.
+   Everything admin-specific is below. Change the colours here only.
+   ========================================================= */
+body.admin {
+    --tx-primary: #2c3a6b;
+    --tx-primary-dark: #212c54;
+    --tx-primary-soft: #e2e6f3;
+    --tx-primary-softer: #eef0f8;
+    --tx-dark: #151a2e;
+    --tx-bg: #eceef5;
+    --tx-border: #d8dcea;
+    --bs-primary: #2c3a6b;
+    --bs-primary-rgb: 44, 58, 107;
+    --bs-link-color: #2c3a6b;
+    --bs-link-color-rgb: 44, 58, 107;
+    --bs-link-hover-color: #212c54;
+    --bs-link-hover-color-rgb: 33, 44, 84;
+    background: var(--tx-bg);
+}
+
+/* Sidebar: Bootstrap makes .offcanvas-lg transparent from the lg size up, so we set it back */
+@media (min-width: 992px) {
+    .admin-sidebar.offcanvas-lg {
+        display: flex;
+        flex-direction: column;
+        background-color: var(--tx-dark) !important;
+    }
+    .admin-sidebar.offcanvas-lg .offcanvas-body {
+        flex-grow: 1;
+        min-height: 0;
+        background-color: transparent !important;
+    }
+}
+body.admin .admin-sidebar { --bs-offcanvas-color: #c4cae6; color: #c4cae6; border-right: 1px solid rgba(255, 255, 255, .05); }
+body.admin .admin-nav a,
+body.admin .admin-sidebar-foot a,
+body.admin .admin-sidebar-foot button { color: #aeb6d6; }
+body.admin .admin-nav a:hover,
+body.admin .admin-sidebar-foot a:hover,
+body.admin .admin-sidebar-foot button:hover { color: #fff; background: rgba(255, 255, 255, .07); }
+body.admin .admin-nav a.active { color: #fff; background: rgba(255, 255, 255, .12); box-shadow: inset 3px 0 0 #8fa2f0; }
+body.admin .admin-sidebar .tx-brand small { color: #8a94c2; }
+body.admin .admin-sidebar .tx-brand-mark { background: #4b5fb4; }
+
+/* Top bar: dark too, so the admin pages never look like the store */
+body.admin .admin-topbar {
+    background: #1c2340;
+    color: #fff;
+    border-top: 0;
+    border-bottom: 0;
+    backdrop-filter: none;
+}
+body.admin .admin-topbar .title { color: #fff; }
+body.admin .admin-topbar .text-muted { color: #a9b2d6 !important; }
+body.admin .admin-topbar .tx-avatar { background: #5b6fc0; color: #fff; }
+body.admin .admin-topbar .btn-outline-secondary {
+    --bs-btn-color: #fff;
+    --bs-btn-border-color: rgba(255, 255, 255, .35);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: rgba(255, 255, 255, .12);
+    --bs-btn-hover-border-color: rgba(255, 255, 255, .5);
+    --bs-btn-active-bg: rgba(255, 255, 255, .18);
+    --bs-btn-active-border-color: rgba(255, 255, 255, .5);
+}
+
+.admin-pill {
+    background: rgba(255, 255, 255, .14); color: #dfe4fa;
+    font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+    border-radius: 999px; padding: .3rem .7rem;
+}
+
+/* Back button */
+.admin-back {
+    display: inline-flex; align-items: center;
+    background: rgba(255, 255, 255, .12); color: #fff;
+    border: 1px solid rgba(255, 255, 255, .25); border-radius: 10px;
+    padding: .35rem .75rem; font-weight: 600;
+}
+.admin-back:hover { background: rgba(255, 255, 255, .22); color: #fff; }
+
+/* Buttons, links and form focus in the admin colours */
+body.admin .btn-primary {
+    --bs-btn-bg: #2c3a6b;
+    --bs-btn-border-color: #2c3a6b;
+    --bs-btn-hover-bg: #212c54;
+    --bs-btn-hover-border-color: #212c54;
+    --bs-btn-active-bg: #212c54;
+    --bs-btn-active-border-color: #212c54;
+    --bs-btn-disabled-bg: #2c3a6b;
+    --bs-btn-disabled-border-color: #2c3a6b;
+    --bs-btn-focus-shadow-rgb: 44, 58, 107;
+}
+body.admin .btn-outline-primary {
+    --bs-btn-color: #2c3a6b;
+    --bs-btn-border-color: #b7bfdc;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #2c3a6b;
+    --bs-btn-hover-border-color: #2c3a6b;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #212c54;
+    --bs-btn-active-border-color: #212c54;
+    --bs-btn-disabled-color: #2c3a6b;
+    --bs-btn-disabled-border-color: #b7bfdc;
+    --bs-btn-focus-shadow-rgb: 44, 58, 107;
+}
+body.admin .admin-content a:not(.btn):not(.text-body) { color: #2c3a6b; }
+body.admin .admin-content a:not(.btn):not(.text-body):hover { color: #212c54; }
+
+body.admin .form-control:focus,
+body.admin .form-select:focus,
+body.admin .form-check-input:focus,
+body.admin div.dataTables_wrapper div.dataTables_filter input:focus {
+    border-color: #8e9bc9;
+    box-shadow: 0 0 0 .2rem rgba(44, 58, 107, .18);
+}
+body.admin .pagination { --bs-pagination-focus-box-shadow: 0 0 0 .2rem rgba(44, 58, 107, .18); }

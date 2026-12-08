@@ -53,3 +53,20 @@
             });
     });
 })(jQuery);
+
+
+// Back button in the top bar: go to the page we came from, or to the fallback page
+// (for example when the admin opened this page directly from a bookmark).
+(function ($) {
+    'use strict';
+
+    $(document).on('click', '#admin-back', function () {
+        var cameFromThisSite = document.referrer && document.referrer.indexOf(window.location.origin) === 0;
+
+        if (window.history.length > 1 && cameFromThisSite) {
+            window.history.back();
+        } else {
+            window.location.href = $(this).data('fallback');
+        }
+    });
+})(jQuery);

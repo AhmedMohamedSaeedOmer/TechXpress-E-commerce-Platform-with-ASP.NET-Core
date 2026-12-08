@@ -60,6 +60,30 @@ public class CategoriesController : Controller
         return RedirectToAction(nameof(Index));
     }
 
+    // POST /Admin/Categories/QuickCreate  (used by the "Add category" window, replies with JSON)
+    [HttpPost, ValidateAntiForgeryToken]
+    public async Task<IActionResult> QuickCreate(CategoryFormViewModel model)
+    {
+        if (!ModelState.IsValid)
+        {
+            var message = string.Join(" ", ModelState.Values
+                .SelectMany(v => v.Errors)
+                .Select(e => e.ErrorMessage)
+                .Where(m => !string.IsNullOrWhiteSpace(m)));
+
+            return Json(new { success = false, message = message.Length > 0 ? message : "Please check the form." });
+        }
+
+        var result = await _categories.CreateAsync(
+            new Category { Name = model.Name, Description = model.Description });
+
+        return Json(new
+        {
+            success = result.Succeeded,
+            message = result.Succeeded ? "The category was created." : result.Error
+        });
+    }
+
     [HttpGet]
     public async Task<IActionResult> Edit(int id)
     {

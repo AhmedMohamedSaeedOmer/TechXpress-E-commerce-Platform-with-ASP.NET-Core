@@ -56,6 +56,13 @@
 
                         @if (SignInManager.IsSignedIn(User))
                         {
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <a class="btn btn-sm text-white" style="background:#1c2340;border-color:#1c2340"
+                                   asp-area="Admin" asp-controller="Dashboard" asp-action="Index">
+                                    <i class="bi bi-shield-lock me-1"></i>Admin panel
+                                </a>
+                            }
                             <div class="dropdown">
                                 <button class="tx-avatar-btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                                     <span class="tx-avatar">@initial</span>

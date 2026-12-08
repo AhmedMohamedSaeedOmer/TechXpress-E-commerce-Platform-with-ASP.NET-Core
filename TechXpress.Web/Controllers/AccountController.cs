@@ -63,9 +63,15 @@ public class AccountController : Controller
 
         if (result.Succeeded)
         {
-            return !string.IsNullOrEmpty(model.ReturnUrl) && Url.IsLocalUrl(model.ReturnUrl)
-                ? LocalRedirect(model.ReturnUrl)
-                : RedirectToAction("Index", "Products");
+            if (!string.IsNullOrEmpty(model.ReturnUrl) && Url.IsLocalUrl(model.ReturnUrl))
+                return LocalRedirect(model.ReturnUrl);
+
+            // Admins land on the admin dashboard, customers on the store.
+            var signedInUser = await _users.FindByEmailAsync(model.Email.Trim());
+            if (signedInUser is not null && await _users.IsInRoleAsync(signedInUser, "Admin"))
+                return RedirectToAction("Index", "Dashboard", new { area = "Admin" });
+
+            return RedirectToAction("Index", "Products");
         }
 
         ModelState.AddModelError(string.Empty,
